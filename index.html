@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis Data Guard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #050816;
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 10%;
+      background: radial-gradient(circle at top right, rgba(0,255,255,0.15), transparent 30%);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0,255,255,0.1);
+      color: #67e8f9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0,255,255,0.2);
+    }
+
+    h1 {
+      font-size: 72px;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: #22d3ee;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 20px;
+      margin-bottom: 35px;
+      max-width: 700px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 16px 28px;
+      border-radius: 14px;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #22d3ee;
+      color: black;
+    }
+
+    .btn-primary:hover {
+      background: #67e8f9;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #334155;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      border-color: #22d3ee;
+    }
+
+    .dashboard {
+      background: rgba(15,23,42,0.8);
+      border: 1px solid #1e293b;
+      border-radius: 30px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+    }
+
+    .dashboard h3 {
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 25px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 12px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress div {
+      width: 82%;
+      height: 100%;
+      background: #22d3ee;
+    }
+
+    section {
+      padding: 120px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 52px;
+      margin-bottom: 20px;
+    }
+
+    .section-title p {
+      color: #94a3b8;
+      max-width: 900px;
+      margin: auto;
+      font-size: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 28px;
+      padding: 40px;
+      transition: 0.3s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      border-color: #22d3ee;
+    }
+
+    .feature-box h3 {
+      margin: 20px 0;
+      font-size: 28px;
+    }
+
+    .feature-box p {
+      color: #94a3b8;
+      font-size: 18px;
+    }
+
+    .icon {
+      font-size: 50px;
+    }
+
+    .market {
+      background: #0b1120;
+      border-top: 1px solid #1e293b;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .step {
+      display: flex;
+      gap: 25px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 24px;
+      padding: 35px;
+      align-items: center;
+    }
+
+    .step-number {
+      min-width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: #22d3ee;
+      color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 25px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      color: #22d3ee;
+      font-size: 54px;
+      margin-bottom: 15px;
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .team-card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 28px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: rgba(34,211,238,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin: auto auto 25px;
+    }
+
+    .team-card h3 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .team-card span {
+      color: #22d3ee;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .team-card p {
+      color: #94a3b8;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(to right, rgba(34,211,238,0.1), rgba(59,130,246,0.1));
+      border: 1px solid rgba(34,211,238,0.2);
+      border-radius: 40px;
+      padding: 80px 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .cta h2 {
+      font-size: 58px;
+      margin-bottom: 25px;
+    }
+
+    .cta p {
+      color: #cbd5e1;
+      max-width: 900px;
+      margin: auto auto 40px;
+      font-size: 20px;
+    }
+
+    footer {
+      padding: 40px;
+      text-align: center;
+      border-top: 1px solid #1e293b;
+      color: #64748b;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 48px;
+      }
+
+      .section-title h2,
+      .cta h2 {
+        font-size: 38px;
+      }
+
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero">
+      <div>
+        <div class="badge">Segurança Inteligente em Nuvem</div>
+
+        <h1>
+          Proteja seus dados com a
+          <span>Aegis Data Guard</span>
+        </h1>
+
+        <p>
+          A Aegis Data Guard é uma plataforma SaaS desenvolvida para monitorar,
+          detectar e proteger arquivos sensíveis em ambientes cloud.
+          Nossa solução automatiza a segurança de dados e auxilia empresas
+          no cumprimento da LGPD.
+        </p>
+      </div>
+
+      <div class="dashboard">
+        <h3>Monitoramento Ativo</h3>
+
+        <div class="card">
+          <strong>Arquivos Monitorados</strong>
+          <h2>12.547</h2>
+          <div class="progress">
+            <div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong>Riscos Detectados</strong>
+          <h2>27 ameaças identificadas</h2>
+        </div>
+
+        <div class="card">
+          <strong>Conformidade LGPD</strong>
+          <h2>Proteção automatizada de dados sensíveis</h2>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-title">
+      <h2>O problema atual</h2>
+      <p>
+        Empresas de todos os portes armazenam informações críticas em nuvem,
+        porém muitas ainda não possuem mecanismos eficientes de proteção,
+        monitoramento e criptografia.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="feature-box">
+        <div class="icon">⚠️</div>
+        <h3>Exposição de Dados</h3>
+        <p>
+          Arquivos confidenciais frequentemente ficam acessíveis sem proteção adequada.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <div class="icon">🔒</div>
+        <h3>Falta de Automação</h3>
+        <p>
+          Processos manuais dificultam a prevenção rápida contra vazamentos.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <div class="icon">📑</div>
+        <h3>Conformidade LGPD</h3>
+        <p>
+          Empresas enfrentam desafios para atender exigências legais de proteção de dados.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="market">
+    <div class="section-title">
+      <h2>Nossa solução</h2>
+      <p>
+        A Aegis Data Guard utiliza monitoramento inteligente e criptografia automatizada
+        para reduzir riscos de exposição e aumentar a segurança digital.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="feature-box">
+        <div class="icon">☁️</div>
+        <h3>Monitoramento Cloud</h3>
+        <p>
+          Monitoramento contínuo de diretórios e movimentações em ambientes de nuvem.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <div class="icon">🤖</div>
+        <h3>Automação Inteligente</h3>
+        <p>
+          Identificação automática de arquivos sensíveis e aplicação de proteção.
+        </p>
+      </div>
+
+      <div class="feature-box">
+        <div class="icon">🛡️</div>
+        <h3>Proteção Avançada</h3>
+        <p>
+          Criptografia e redução de riscos de vazamento de informações críticas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Como funciona</h2>
+      <p>
+        A plataforma atua em múltiplas etapas para garantir segurança e conformidade.
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div>
+          <h3>Mapeamento da infraestrutura</h3>
+          <p>O sistema identifica diretórios e ambientes cloud utilizados pela empresa.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div>
+          <h3>Análise automática de risco</h3>
+          <p>Arquivos e permissões são analisados continuamente em busca de vulnerabilidades.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div>
+          <h3>Criptografia Inteligente</h3>
+          <p>Dados sensíveis recebem proteção automática e monitoramento contínuo.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div>
+          <h3>Relatórios e conformidade</h3>
+          <p>A empresa recebe relatórios para auditoria e adequação à LGPD.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="market">
+    <div class="section-title">
+      <h2>Benefícios da plataforma</h2>
+      <p>
+        Segurança, automação e confiabilidade para empresas modernas.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3>24h</h3>
+        <p>Monitoramento contínuo</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>98%</h3>
+        <p>Proteção automatizada</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>LGPD</h3>
+        <p>Conformidade facilitada</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>Cloud</h3>
+        <p>Integração moderna</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Equipe do Projeto</h2>
+      <p>
+        Um time focado em inovação, segurança digital e desenvolvimento tecnológico.
+      </p>
+    </div>
+
+    <div class="team">
+      <div class="team-card">
+        <div class="avatar">👨‍💼</div>
+        <h3>Pedro França</h3>
+        <span>Estratégia & Marketing</span>
+        <p>
+          Responsável pela validação comercial, posicionamento e crescimento da solução.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="avatar">☁️</div>
+        <h3>Lucas Dettmann</h3>
+        <span>Infraestrutura Cloud</span>
+        <p>
+          Responsável pela arquitetura, escalabilidade e infraestrutura da plataforma.
+        </p>
+      </div>
+
+      <div class="team-card">
+        <div class="avatar">💻</div>
+        <h3>Arthur Miranda</h3>
+        <span>Desenvolvimento & Automação</span>
+        <p>
+          Responsável pela implementação técnica e integração dos serviços.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>Segurança inteligente para empresas modernas</h2>
+
+      <p>
+        A Aegis Data Guard combina automação, monitoramento contínuo,
+        criptografia e conformidade para proteger informações sensíveis
+        e reduzir riscos digitais.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 - Aegis Data Guard | Segurança Inteligente em Nuvem
+  </footer>
+
+</body>
+</html>
